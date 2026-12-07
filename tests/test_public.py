@@ -93,8 +93,8 @@ def test_scramble_vector_for_caching_sha2():
     assert scrambled["user"] == "alice"
 
     empty = build_scramble(parse_handshake(packet()), creds(password=""))
-    assert empty["response"] == b""
-    assert fast_auth(empty, {})["reason"] == "empty_password"
+    assert empty["response"] == b"\x00" * 20  # 口径：空口令响应为 20 个零字节
+    assert fast_auth(empty, {})["reason"] == "empty_password"  # 且不得据此放行
 
 
 def test_fast_path_hit_and_miss():
